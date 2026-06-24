@@ -1,0 +1,178 @@
+/* Definição de variáveis para cores globais */
+:root {
+    --color-fake: #e74c3c; /* Vermelho para a mentira */
+    --color-fact: #2ecc71; /* Verde para a verdade */
+    --shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Reset básico de margens e preenchimentos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Estilo do fundo da página */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f0f3f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Container que define o tamanho do cartão e a perspectiva 3D */
+.card-container {
+    width: 340px;
+    height: 480px;
+    perspective: 1200px;
+}
+
+/* O cartão em si, que vai rodar */
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+/* Efeito de rotação ao passar o rato (hover) */
+.card-container:hover .card {
+    transform: rotateY(180deg);
+}
+
+/* Regras comuns para a parte da frente e de trás */
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden; /* Esconde o verso enquanto gira */
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+/* ----------------------------------
+   FRENTE: Estilo do Cartão Fake News
+---------------------------------- */
+.card-front {
+    background: linear-gradient(135deg, #fff 0%, #fff5f5 100%);
+    border: 2px solid var(--color-fake);
+}
+
+.header-fake {
+    background-color: var(--color-fake);
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    gap: 10px;
+}
+
+.content-front {
+    padding: 25px;
+    text-align: center;
+    color: #444;
+}
+
+.content-front h2 {
+    font-size: 1.6rem;
+    color: var(--color-fake);
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.fake-quote {
+    font-style: italic;
+    color: #666;
+    border-left: 3px solid #ddd;
+    padding-left: 15px;
+}
+
+.card-footer {
+    color: var(--color-fake);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+/* ----------------------------------
+   VERSO: Estilo do Cartão Fato Real
+---------------------------------- */
+.card-back {
+    background: linear-gradient(135deg, #fff 0%, #f5fff8 100%);
+    border: 2px solid var(--color-fact);
+    transform: rotateY(180deg); /* Começa virado ao contrário */
+}
+
+.header-fact {
+    background-color: var(--color-fact);
+    color: white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    gap: 10px;
+}
+
+.content-back {
+    padding: 30px;
+    color: #444;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+.content-back h2 {
+    font-size: 1.5rem;
+    color: var(--color-fact);
+    margin-bottom: 15px;
+}
+
+.content-back p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Botão/Link para a fonte oficial */
+.fact-source {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    color: white;
+    background-color: #27ae60;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 15px;
+    margin: 0 30px 20px 30px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+.fact-source:hover {
+    background-color: #1e7e43;
+}
+
+/* Configurações para ícones do Google */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+}
